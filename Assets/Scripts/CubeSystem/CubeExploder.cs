@@ -18,4 +18,22 @@ public class CubeExploder : MonoBehaviour
             }      
         }
     }
+
+    public void AreaExplosion(Vector3 center, float scaleMultiplier)
+    {
+        float finalRadius = _explosionRadius * scaleMultiplier;
+        float finalForce = _explosionForce * scaleMultiplier;
+
+        Collider[] hitColliders = Physics.OverlapSphere(center, finalRadius);
+
+        foreach (Collider hitCollider in hitColliders)
+        {
+            if (hitCollider.TryGetComponent(out Rigidbody rigidbody) && hitCollider.TryGetComponent(out Cube cube))
+            {
+                rigidbody.AddExplosionForce(finalForce, center, finalRadius, 1f, ForceMode.Impulse);
+
+                rigidbody.AddTorque(Random.insideUnitSphere * 50f, ForceMode.Impulse);
+            }
+        }
+    }
 }

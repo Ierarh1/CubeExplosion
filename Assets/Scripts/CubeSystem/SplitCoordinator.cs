@@ -16,15 +16,23 @@ public class SplitCoordinator : MonoBehaviour
 
     private void OnCubeClicked(Cube cube)
     {
+        Vector3 cubePosition = cube.transform.position;
+
+        float currentScale = cube.transform.localScale.x;
+
+        float explosionMultiplier = Mathf.Max(1f / currentScale);
+
         if (Random.value >= cube.SplitChance)
-        { 
-            return;
+        {
+            _exploder.AreaExplosion(cubePosition, explosionMultiplier);
         }
+        else
+        {
+            float childrenChance = cube.SplitChance / _chanceDivider;
 
-        float childrenChance = cube.SplitChance / _chanceDivider;
+            children = _spawner.SpawnChildren(cube, childrenChance);
 
-        children = _spawner.SpawnChildren(cube, childrenChance);
-       
-        _exploder.Explode(cube.transform.position, children);
+            _exploder.Explode(cubePosition, children);
+        }
     }
 }
