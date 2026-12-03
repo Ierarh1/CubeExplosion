@@ -21,8 +21,7 @@ public class CubeRaycaster : MonoBehaviour
 
         ray = _camera.ScreenPointToRay(Input.mousePosition);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _cubeLayerMask)
-            && hit.collider.TryGetComponent(out Cube cube))
+        if (Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _cubeLayerMask) && hit.collider.TryGetComponent(out Cube cube))
         {
             cube.Click();
         }

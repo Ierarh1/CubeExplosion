@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PaintRandomColor : MonoBehaviour
 {
+    [SerializeField] private Renderer _renderer;
+
     private bool _randomizeOnStart = true;
     private bool _allowMultipleChanges = true;
 
@@ -20,7 +22,7 @@ public class PaintRandomColor : MonoBehaviour
         if (!_allowMultipleChanges && _hasBeenColored)
             return;
 
-        GetComponent<Renderer>().material.color = Random.ColorHSV(0f, 1f, 0.55f, 1f, 0.65f, 1f);
+        _renderer.material.color = Random.ColorHSV(0f, 1f, 0.55f, 1f, 0.65f, 1f);
         
         _hasBeenColored = true;
     }

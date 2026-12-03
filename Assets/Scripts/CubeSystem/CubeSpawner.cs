@@ -15,7 +15,7 @@ public class CubeSpawner : MonoBehaviour
     [SerializeField] private float _startSplitChance = 1f;
     [SerializeField] private int _amountCube;
 
-    public event Action<Cube> CubeSpawned;
+    public event Action<Cube> CubeClicked;
 
     private void Start()
     {
@@ -39,7 +39,6 @@ public class CubeSpawner : MonoBehaviour
 
         float offsetAmount = parentScale.x * _offsetFactor;
 
-
         for (int i = 0; i < count; i++)
         {
             Vector3 spawnPos = center + UnityEngine.Random.insideUnitSphere * offsetAmount;
@@ -58,8 +57,17 @@ public class CubeSpawner : MonoBehaviour
 
         cube.SetSplitChance(splitChance);
 
-        CubeSpawned?.Invoke(cube);
+        cube.Clicked += OnCubeClicked;
 
         return cube;
+    }
+
+    private void OnCubeClicked(Cube cube)
+    {
+        cube.Clicked -= OnCubeClicked;
+
+        CubeClicked?.Invoke(cube);
+
+        Destroy(cube.gameObject);
     }
 }

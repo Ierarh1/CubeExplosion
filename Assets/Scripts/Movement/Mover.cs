@@ -6,11 +6,7 @@ public class Mover : MonoBehaviour
     [SerializeField] private float _speed;
     [SerializeField] private Transform _cameraTransform; 
     [SerializeField] private InputHandler _inputHandler;
-
-    private Rigidbody _rigidbody;
-
-    private void Awake() => 
-        _rigidbody = GetComponent<Rigidbody>();
+    [SerializeField] private Rigidbody _rigidbody;
 
     private void FixedUpdate()
     {
